@@ -1,152 +1,156 @@
 # Universal Plasmid Maker
 
-## Bioinformatics Coding Challenge Submission
+A research-grade bioinformatics pipeline for computational plasmid analysis and universal backbone construction.
 
-This project implements a modular bioinformatics pipeline to construct a host-compatible plasmid from an unknown organism genome sequence.
+This project analyzes a reference plasmid (pUC19), detects its Origin of Replication (ORI) using GC-skew analysis, validates requested genetic features against a marker database, removes unwanted restriction sites, and constructs a clean universal plasmid backbone. The final plasmid is exported in FASTA format.
 
----
+------------------------------------------------------------
 
-## Assignment Objective
+PROJECT PURPOSE
 
-Given:
+This project simulates real-world plasmid engineering logic in a reproducible computational workflow. It demonstrates sequence analysis, molecular feature validation, restriction site cleanup, and plasmid backbone redesign using Python.
 
-1. An unknown organism DNA sequence (Input.Fa)
-2. A plasmid design specification file (Design.txt)
-3. A marker reference file (markers.tab)
+The pipeline is structured to resemble how plasmid modification might be approached computationally in a synthetic biology or cloning context.
 
-The program performs the following:
+------------------------------------------------------------
 
-- Detects the Origin of Replication (ORI) using GC-skew analysis
-- Validates requested plasmid features
-- Removes unwanted restriction sites (EcoRI test case)
-- Replaces plasmid ORI with detected ORI
-- Constructs a biologically clean plasmid
-- Outputs the final plasmid in FASTA format (Output.Fa)
-- Includes automated testing
+PIPELINE WORKFLOW
 
----
+1. FASTA sequence loading (Biopython)
+2. GC-skew based ORI detection
+3. Feature validation against marker database
+4. Restriction site removal (EcoRI example)
+5. Clean plasmid reconstruction
+6. FASTA output generation
+7. Automated test validation
 
-## Project Structure
+------------------------------------------------------------
 
-434Project/
+PROJECT STRUCTURE
 
-- main.py
-- utils.py
-- ori_finder.py
-- plasmid_builder.py
-- test_plasmid.py
-- requirements.txt
-- README.md
-- pUC19.fa
-- Design_pUC19.txt
-- markers.tab
+Universal-Plasmid-Maker/
 
----
+- main.py  
+  Main controller for entire plasmid construction pipeline.
 
-## Methodology
+- utils.py  
+  Handles file reading (FASTA, marker database, design file).
 
-### 1. ORI Detection
+- ori_finder.py  
+  Implements cumulative GC-skew algorithm to approximate ORI.
 
-GC-skew analysis is used to approximate the replication origin.
-The cumulative GC skew is computed across the genome, and a 500 bp region
-around the minimum skew position is extracted as the ORI candidate.
+- plasmid_builder.py  
+  Contains plasmid modification and construction logic.
 
-### 2. Feature Validation
+- test_plasmid.py  
+  Automated tests to validate core functionality.
 
-Requested design features from Design_pUC19.txt are parsed.
-They are validated against entries in markers.tab.
-Invalid features are reported but do not terminate execution.
+- pUC19.fa  
+  Reference plasmid sequence.
 
-### 3. Backbone Cleaning
+- markers.tab  
+  Restriction enzyme and marker database.
 
-The EcoRI restriction site (GAATTC) is removed from the backbone.
-This is required for the provided test case.
-Removal is verified through automated testing.
+- Design_pUC19.txt  
+  Requested feature list.
 
-### 4. ORI Replacement
+- Output.Fa  
+  Generated final plasmid output.
 
-The original ORI region is replaced with the detected ORI.
-No duplication occurs.
-Backbone integrity and plasmid size are preserved.
+- requirements.txt  
+  Python dependency list.
 
-### 5. Output Generation
+- README.md  
+  Project documentation.
 
-The final plasmid is written to Output.Fa.
-FASTA formatting standard is followed (70 bp per line).
+------------------------------------------------------------
 
----
+INSTALLATION
 
-## How to Run
+Python 3.10 or higher required.
 
-Step 1: Install dependencies
+Install dependency:
 
 pip install -r requirements.txt
 
-Step 2: Run main program
+Required package:
+
+biopython
+
+------------------------------------------------------------
+
+HOW TO RUN
+
+If using Anaconda:
+
+conda activate plasmid_env
+
+Run main pipeline:
 
 python main.py
 
-Step 3: Run automated tests
+Run automated tests:
 
 python test_plasmid.py
 
----
+------------------------------------------------------------
 
-## Test Case Used
+ALGORITHM DETAILS
 
-Input genome: pUC19.fa  
-Design file: Design_pUC19.txt  
+ORI DETECTION
 
-Expected outcome:
+The ORI is approximated using cumulative GC-skew analysis:
 
-- EcoRI site removed
-- ORI correctly replaced
-- Valid plasmid length maintained
-- Output written to Output.Fa
+GC-skew = (G - C) / (G + C)
 
----
+The minimum cumulative skew position is used as an approximate origin. A fixed window (500 bp) is extracted around this position.
 
-## Automated Testing
+FEATURE VALIDATION
 
-The test_plasmid.py file verifies:
+Requested design features are read from Design_pUC19.txt and compared against keys parsed from markers.tab. Matching features are classified as valid; unmatched features are reported.
 
-- ORI detection correctness
-- EcoRI removal
-- Output file generation
-- Non-empty final plasmid sequence
+RESTRICTION SITE CLEANUP
 
-All tests must pass before submission.
+EcoRI (GAATTC) sites are removed from the plasmid sequence if present. This step simulates restriction site cleaning in backbone engineering.
 
----
+PLASMID RECONSTRUCTION
 
-## Assumptions
+The detected ORI replaces the original ORI region to create a standardized backbone. The final sequence is written in FASTA format with 70 bp line wrapping.
 
-- ORI length is approximated as 500 bp
-- GC-skew minimum approximates replication origin
-- markers.tab provides valid feature keys
-- EcoRI removal is required for assignment test case
+------------------------------------------------------------
 
----
+EXAMPLE OUTPUT
 
-## Limitations
+--- UNIVERSAL PLASMID MAKER ---
 
-- ORI detection is computational approximation
-- No promoter/terminator annotation refinement
-- No codon-level validation
-- Designed for academic bioinformatics evaluation
+Genome length: 2686
 
----
+Detected ORI position: 958  
+ORI length: 500  
 
-## Output
+Constructing Clean Universal Plasmid  
+EcoRI sites removed: 1  
+Final plasmid length: 2680  
 
-Final plasmid is written to:
+Output written to Output.Fa
 
-Output.Fa
+------------------------------------------------------------
 
----
+SCIENTIFIC NOTES
 
-## Author
+- GC-skew ORI detection is an approximation method.
+- Restriction site removal is purely sequence-based.
+- Marker validation is name-based and does not confirm genomic coordinates.
+- This is a computational simulation of plasmid engineering logic.
 
-Balay Bikram Nath  
-Bioinformatics Project Submission  
-Universal Plasmid Maker
+------------------------------------------------------------
+
+AUTHOR
+
+Balay Bikram Nath
+
+------------------------------------------------------------
+
+LICENSE
+
+This project is intended for academic and educational use.
